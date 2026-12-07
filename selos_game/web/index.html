@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Correios do Troco</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>📮 Correios do Troco</h1>
+    <div class="placar">
+      <span>Rodada <strong id="rodada">1</strong></span>
+      <span>Pontos <strong id="pontos">0</strong></span>
+    </div>
+  </header>
+
+  <section class="vida">
+    <span>Vida</span>
+    <div class="vida-barra"><div id="vidaBar" class="vida-preench"></div></div>
+    <strong id="vidaTxt">100%</strong>
+  </section>
+
+  <main class="balcao">
+    <section class="cliente">
+      <div class="balao">
+        <p>Postei minha carta! O seu troco em selos é de:</p>
+        <p class="troco" id="trocoValor">R$ 0,00</p>
+        <p class="dica">Use o <strong>menor número</strong> de selos possível.</p>
+      </div>
+    </section>
+
+    <section class="carta" aria-label="Carta">
+      <h2>Carta <small>(clique em um selo para removê-lo)</small></h2>
+      <div id="cartaSelos" class="carta-selos"></div>
+      <div class="carta-info">
+        Soma: <strong id="soma">R$ 0,00</strong> · Selos: <strong id="qtd">0</strong>
+      </div>
+    </section>
+
+    <section class="gaveta" aria-label="Selos disponíveis">
+      <h2>Gaveta de selos</h2>
+      <div id="gaveta" class="gaveta-selos"></div>
+    </section>
+
+    <section class="acoes">
+      <button id="btnLimpar" class="btn secundario">Limpar</button>
+      <button id="btnEntregar" class="btn" disabled>Entregar troco</button>
+      <button id="btnProxima" class="btn" hidden>Próxima carta ➜</button>
+    </section>
+
+    <p id="mensagem" class="mensagem" role="status"></p>
+  </main>
+
+  <div id="gameOver" class="overlay" hidden>
+    <div class="modal">
+      <h2>Fim de expediente!</h2>
+      <p>O carteiro ficou sem energia.</p>
+      <p>Pontuação final: <strong id="pontosFinais">0</strong></p>
+      <p>Rodadas completas: <strong id="rodadasFinais">0</strong></p>
+      <button id="btnReiniciar" class="btn">Jogar novamente</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

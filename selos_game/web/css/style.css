@@ -1,0 +1,91 @@
+:root {
+  --bg: #f4ecd8;
+  --papel: #fffdf6;
+  --azul: #0b3d91;
+  --amarelo: #ffd100;
+  --verde: #2e9e5b;
+  --vermelho: #d6342c;
+  --texto: #2a2a2a;
+  --sombra: 0 4px 10px rgba(0,0,0,.15);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  color: var(--texto); background: var(--bg);
+  background-image: repeating-linear-gradient(45deg, transparent 0 14px, rgba(0,0,0,.025) 14px 28px);
+}
+.topo {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+  padding: .8rem 1.2rem; background: var(--azul); color: #fff;
+  border-bottom: 6px solid var(--amarelo);
+}
+.topo h1 { margin: 0; font-size: 1.4rem; }
+.placar { display: flex; gap: 1.2rem; }
+
+.vida { display: flex; align-items: center; gap: .8rem; max-width: 900px; margin: 1rem auto 0; padding: 0 1rem; background: transparent; box-shadow: none; }
+.vida-barra { flex: 1; height: 22px; background: #ddd; border-radius: 12px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.2); }
+.vida-preench { height: 100%; width: 100%; background: var(--verde); transition: width .5s, background .5s; }
+.vida-preench.media { background: #e5a900; }
+.vida-preench.baixa { background: var(--vermelho); }
+
+.balcao { max-width: 900px; margin: 1rem auto 2rem; padding: 0 1rem; display: grid; gap: 1rem; }
+.balcao section { background: var(--papel); border-radius: 14px; padding: 1rem; box-shadow: var(--sombra); }
+h2 { margin: 0 0 .6rem; font-size: 1.05rem; color: var(--azul); }
+h2 small { font-weight: normal; color: #777; }
+
+.balao { width: 100%; text-align: center; }
+.balao p { margin: .25rem 0; }
+.troco { font-size: 2.4rem; font-weight: bold; color: var(--azul); }
+.dica { color: #666; font-size: .9rem; }
+
+/* Selos com borda serrilhada (picote) */
+.selo {
+  --cor: #c33;
+  position: relative; width: 78px; height: 92px; padding: 0; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: inherit; font-weight: bold; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4);
+  background: var(--cor);
+  -webkit-mask: radial-gradient(circle 4px at 0 0, #0000 98%, #000) -4px -4px / 12px 12px;
+          mask: radial-gradient(circle 4px at 0 0, #0000 98%, #000) -4px -4px / 12px 12px;
+  transition: transform .12s;
+}
+.selo::before {
+  content: ""; position: absolute; inset: 8px; border: 2px dashed rgba(255,255,255,.7); border-radius: 4px;
+}
+.selo:hover { transform: translateY(-4px) rotate(-2deg); }
+.selo:active { transform: scale(.95); }
+.selo .icone { font-size: 1.6rem; position: relative; }
+.selo .valor { font-size: 1rem; position: relative; }
+
+.gaveta-selos, .carta-selos { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.balcao .carta { border: 2px solid #c9b88a; background: #fff; }
+.carta-selos { min-height: 110px; align-content: flex-start; padding: .5rem; border: 2px dashed #c9b88a; border-radius: 8px; }
+.carta-selos:empty::after { content: "Nenhum selo colado ainda…"; color: #999; align-self: center; }
+.carta .selo { width: 60px; height: 72px; }
+.carta .selo .icone { font-size: 1.2rem; }
+.carta .selo .valor { font-size: .8rem; }
+.carta-info { margin-top: .6rem; text-align: right; }
+.carta-info.excedeu #soma { color: var(--vermelho); }
+
+.balcao .acoes { display: flex; gap: .8rem; justify-content: center; background: transparent; box-shadow: none; padding: 0; }
+.btn {
+  padding: .8rem 1.6rem; font-size: 1rem; font-weight: bold; font-family: inherit;
+  border: 0; border-radius: 10px; cursor: pointer; color: #fff; background: var(--azul);
+  box-shadow: var(--sombra); transition: transform .1s, opacity .2s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.secundario { background: #7a7a7a; }
+[hidden] { display: none !important; }
+
+.mensagem { min-height: 3rem; text-align: center; font-size: 1.05rem; margin: 0; }
+.mensagem.ok { color: var(--verde); }
+.mensagem.erro { color: var(--vermelho); }
+
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 10; }
+.modal { background: var(--papel); padding: 2rem 2.5rem; border-radius: 16px; text-align: center; box-shadow: var(--sombra); border-top: 8px solid var(--vermelho); }
+.modal h2 { font-size: 1.6rem; }
+
+.tremer { animation: tremer .4s; }
+@keyframes tremer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
