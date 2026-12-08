@@ -160,4 +160,4 @@ A rota é `GET` e responde JSON.
     ou maior que `100000`).
   - `422`: não existe combinação de selos que forme o troco.
 
-## [Vídeo]()
+## [Vídeo](https://drive.google.com/file/d/1jB3RFzNQLdvKKfW3mw9aWy7r-PdXMqXr/view?usp=drive_link)
