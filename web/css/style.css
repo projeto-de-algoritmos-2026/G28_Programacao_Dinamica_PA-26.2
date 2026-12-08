@@ -89,3 +89,10 @@ h2 small { font-weight: normal; color: #777; }
 
 .tremer { animation: tremer .4s; }
 @keyframes tremer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* Cronômetro */
+.vida.tempo { margin-top: .5rem; }
+.tempo-preench { height: 100%; width: 100%; background: var(--azul); transition: width .1s linear, background .3s; }
+.tempo-preench.urgente { background: var(--vermelho); animation: pulsar .5s infinite alternate; }
+@keyframes pulsar { to { opacity: .55; } }
+#tempoTxt { min-width: 3.5rem; text-align: right; font-variant-numeric: tabular-nums; }

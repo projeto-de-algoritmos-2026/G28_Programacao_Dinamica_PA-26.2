@@ -10,6 +10,7 @@
   <header class="topo">
     <h1>📮 Correios do Troco</h1>
     <div class="placar">
+      <span>Nível <strong id="nivel">1</strong></span>
       <span>Rodada <strong id="rodada">1</strong></span>
       <span>Pontos <strong id="pontos">0</strong></span>
     </div>
@@ -21,12 +22,18 @@
     <strong id="vidaTxt">100%</strong>
   </section>
 
+  <section class="vida tempo">
+    <span>Tempo</span>
+    <div class="vida-barra"><div id="tempoBar" class="tempo-preench"></div></div>
+    <strong id="tempoTxt">0.0s</strong>
+  </section>
+
   <main class="balcao">
     <section class="cliente">
       <div class="balao">
         <p>Postei minha carta! O seu troco em selos é de:</p>
         <p class="troco" id="trocoValor">R$ 0,00</p>
-        <p class="dica">Use o <strong>menor número</strong> de selos possível.</p>
+        <p class="dica">Use o <strong>menor número</strong> de selos possível. Cada selo extra custa <strong><span id="dicaPerda">10</span>%</strong> de vida.</p>
       </div>
     </section>
 

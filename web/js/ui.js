@@ -22,6 +22,7 @@ function criarSelo(valor, indice, aoClicar) {
 export const ui = {
   renderPlacar(jogo) {
     $("rodada").textContent = jogo.rodada;
+    $("nivel").textContent = jogo.nivel + 1;
     $("pontos").textContent = jogo.pontos;
     $("vidaTxt").textContent = `${jogo.vida}%`;
     const barra = $("vidaBar");
@@ -36,6 +37,7 @@ export const ui = {
 
     this.renderCarta(jogo, aoRemover);
     this.mensagem("");
+    $("dicaPerda").textContent = jogo.perdaPorExtra;
     $("btnEntregar").hidden = false;
     $("btnProxima").hidden = true;
     $("btnLimpar").disabled = false;
@@ -49,6 +51,14 @@ export const ui = {
     $("qtd").textContent = jogo.carta.length;
     $("btnEntregar").disabled = !jogo.exato;
     document.querySelector(".carta-info").classList.toggle("excedeu", jogo.excedeu);
+  },
+
+  renderTempo(restante, total) {
+    $("tempoTxt").textContent = `${restante.toFixed(1)}s`;
+    const barra = $("tempoBar");
+    const frac = total > 0 ? restante / total : 0;
+    barra.style.width = `${frac * 100}%`;
+    barra.classList.toggle("urgente", frac <= 0.25);
   },
 
   mensagem(texto, tipo = "") {
